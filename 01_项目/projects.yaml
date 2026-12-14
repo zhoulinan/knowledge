@@ -1,0 +1,20 @@
+version: 1
+projects:
+  - id: D
+    name: demo
+    displayName: 演示项目
+    status: active
+    repo: C:\workspace\projects\demo
+    worktreeBase: C:\workspace\worktrees\demo
+    defaultBase: main
+    checks:
+      - echo "check demo"
+  - id: W
+    name: wb-workbench
+    displayName: 课件工作台复刻
+    status: active
+    repo: C:\workspace\projects\wb-workbench
+    worktreeBase: C:\workspace\worktrees\wb-workbench
+    defaultBase: main
+    checks:
+      - node tools/check.js
