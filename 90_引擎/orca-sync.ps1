@@ -20,7 +20,15 @@ if (-not (Test-Path -LiteralPath $orcaCmd)) {
 }
 
 function Invoke-OrcaJson([string[]]$ArgsList) {
-  $raw = & $orcaCmd @ArgsList 2>&1
+  # PS 5.1 decodes native stdout via [Console]::OutputEncoding (GBK on zh-CN),
+  # which corrupts orca's UTF-8 JSON. Force UTF-8 decoding for native output.
+  $prevEnc = [Console]::OutputEncoding
+  [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+  try {
+    $raw = & $orcaCmd @ArgsList 2>&1
+  } finally {
+    [Console]::OutputEncoding = $prevEnc
+  }
   if ($LASTEXITCODE -ne 0) { throw "orca $($ArgsList -join ' ') failed: $raw" }
   $parsed = ($raw | Out-String) | ConvertFrom-Json
   if (-not $parsed.ok) { throw "orca $($ArgsList -join ' ') returned ok=false" }

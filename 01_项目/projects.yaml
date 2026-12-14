@@ -9,3 +9,13 @@ projects:
     defaultBase: main
     checks:
       - node tools/check.js
+  - id: V
+    name: video-control
+    displayName: 视频数据看板与内容工作台
+    status: active
+    repo: C:\workspace\projects\video-control
+    worktreeBase: C:\workspace\worktrees\video-control
+    defaultBase: main
+    checks:
+      - npm test
+      - npm run lint
