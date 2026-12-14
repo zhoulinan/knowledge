@@ -69,7 +69,7 @@ if (Test-Path -LiteralPath $idxCheck) {
 
 # 4.5 知识代谢三查（观局内环落地检查）
 $engDir = "$Root\knowledge\02_领域\工程规范"
-foreach ($pf in @('task-flow.md', 'single-track-boundary.md', 'worktree-policy.md', 'growth-policy.md')) {
+foreach ($pf in @('task-flow.md', 'single-track-boundary.md', 'worktree-policy.md', 'growth-policy.md', 'lane-split.md', 'audit-policy.md', '复盘分类与处置.md')) {
   Test-PathOrIssue (Join-Path $engDir $pf) "规则文档 $pf"
 }
 $ledger = "$Root\knowledge\05_资产\校准账本.md"
