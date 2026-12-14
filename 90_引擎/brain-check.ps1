@@ -67,6 +67,21 @@ if (Test-Path -LiteralPath $idxCheck) {
   if ($LASTEXITCODE -eq 0) { $ok.Add("knowledge index ok") } else { $issues.Add("knowledge index check failed: $vOut") }
 }
 
+# 4.5 知识代谢三查（观局内环落地检查）
+$engDir = "$Root\knowledge\02_领域\工程规范"
+foreach ($pf in @('task-flow.md', 'single-track-boundary.md', 'worktree-policy.md', 'growth-policy.md')) {
+  Test-PathOrIssue (Join-Path $engDir $pf) "规则文档 $pf"
+}
+$ledger = "$Root\knowledge\05_资产\校准账本.md"
+if (Test-Path -LiteralPath $ledger) {
+  $ledgerRows = (Select-String -LiteralPath $ledger -Pattern '^\| 20' -Encoding UTF8 | Measure-Object).Count
+  if ($ledgerRows -ge 1) { $ok.Add("知识代谢: 校准账本有 $ledgerRows 条复盘回写") } else { $warnings.Add("知识代谢停滞: 校准账本无复盘回写行") }
+} else {
+  $issues.Add("校准账本 missing: $ledger")
+}
+$domainFiles = (Get-ChildItem -LiteralPath "$Root\knowledge\02_领域" -Recurse -File -ErrorAction SilentlyContinue | Where-Object { $_.Extension -in '.md','.yaml','.json' } | Measure-Object).Count
+if ($domainFiles -ge 4) { $ok.Add("知识代谢: 02_领域有 $domainFiles 个知识条目") } else { $warnings.Add("知识代谢停滞: 02_领域知识条目仅 $domainFiles 个（<4）") }
+
 # 5. Orca 3-way sync
 $orcaSync = "$Root\knowledge\90_引擎\orca-sync.ps1"
 if (-not $SkipOrca -and (Test-Path -LiteralPath $orcaSync)) {
