@@ -37,6 +37,15 @@
 4. **video-control 遗留分支**：feat/v-003-workshop、executor/executor-2-t1 已合并，workspace/elkhorn、workspace/video-control-starfish 为证据保留——分支清理与否请 owner 定夺。
 5. `remotes/workbench-knowledge.git` 镜像暂无主仓对应（疑似复制 knowledge 镜像时命名重叠），无害，未动。
 
+## 二·补（同日清理四项遗留，owner 指令）
+
+1. **team.team.json 旧角色定义**：policy-keeper 职责区 `control` → `knowledge`，knowledge-keeper 职责区 `vault` → `knowledge`，goal 同步为观局大脑 × Orca 架构；JSON 校验通过。
+2. **知识管家 SOUL.md 旧路径**：vault 四处置换为知识库 PARA 新路径（收件箱/索引/01_项目），运行法引用同步更新。
+3. **video-control 已合并分支**：删除 feat/v-003-workshop（034b23d）、executor/executor-2-t1（40a1000）、workspace/elkhorn（b99f11a）三个已并入 main 的分支；workspace/video-control-starfish 按 V-002 延期纪律保留。
+4. **workbench-knowledge.git 孤立镜像**：含独立历史（ec27503 等）且无任何仓引用，删除毁内容——按 archive 契约移入 `archive/workbench-knowledge.git` 保留。
+
+清理后 brain-check：告警 0 项，体检通过。
+
 ## 三、总结
 
 重构完成了从「control 控制面 + vault 知识库」双目录到「knowledge 单大脑 PARA + projects 主仓」的合并，AGENTS.md 大脑宪法 + orca-sync 三方对账引擎 + 巡检/分诊/复盘三自动化已闭环。本次盘点修复 2 处同步缺口（登记漏项、引擎解码 bug），全绿收口。
